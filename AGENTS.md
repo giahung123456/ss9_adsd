@@ -4,10 +4,14 @@
 - Chạy bộ test hợp đồng: `npm test`
 - Chạy thử lệnh trên bản sao dữ liệu (hôm nay mặc định `18/12/2026`, không sửa `data/`): `node scripts/try.js books`
 - Chạy thử phiếu quá hạn trên bản sao dữ liệu: `node scripts/try.js overdue`
+- Chạy thử tìm kiếm sách theo tên hoặc tác giả: `node scripts/try.js search mang`
 - Chạy nhiều lệnh nối tiếp trên cùng một bản sao dữ liệu: `node scripts/try.js borrow S03 BD05 + books`
 
 ## Cấu trúc thư mục
 - `src/app.js`: điểm vào CLI (`run(params)`), đọc đối số, gọi hàm xử lý, trả `{ code, lines, errors }` và giữ khối `USAGE`
+- `src/text.js`: `trimInput`, `normalizeCode`, `normalizeText` chuẩn hóa mã và chuỗi không dấu tiếng Việt
+- `src/books.js`: `availableCopies`, `formatBookLine`, `listBooks`, `searchBooks` xử lý danh sách và tìm kiếm sách
+- `src/loans.js`: `nextLoanCode`, `borrowBook`, `returnBook`, `listOverdue` xử lý mượn, trả và quá hạn
 - `src/store.js`: `readData`, `writeData` đọc/ghi JSON qua biến môi trường `APP_DATA` (mặc định `data/`)
 - `src/dates.js`: `today()`, `isDate`, `addDays`, `daysBetween`, `formatDate`, `weekday` xử lý ngày theo UTC
 - `data/books.json`, `data/readers.json`, `data/loans.json`: dữ liệu thật của thư viện (8 đầu sách, 5 bạn đọc, 9 phiếu)
